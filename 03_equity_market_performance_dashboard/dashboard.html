@@ -3,4 +3,27 @@
 </style></head><body><main class="wrap"><div class="top"><div class="brand">KALGI GOSALIA · DATA ANALYST PORTFOLIO</div><div class="tag">FINANCIAL ANALYTICS</div></div><a class="back" href="../index.html">← Portfolio home</a><h1>Equity Market Performance & Risk</h1><p class="sub">Compare indexed historical performance, weekly return relationships and annualized volatility across six technology tickers. This case study illustrates time-series transformation and risk metric calculation.</p><div class="meta">Dataset: Plotly Express `stocks` · 105 weekly observations · 6 tickers · 2018–2019 · Source: <a href="https://plotly.github.io/plotly.py-docs/generated/plotly.data.html" target="_blank" rel="noopener">Plotly public sample data documentation</a></div><div class="kpis"><div class="kpi"><div class="kl">Weekly observations</div><div class="kv">105</div></div><div class="kpi"><div class="kl">Tickers</div><div class="kv">6</div></div><div class="kpi"><div class="kl">Window</div><div class="kv">2018–2019</div></div><div class="kpi"><div class="kl">Largest sample gain</div><div class="kv">MSFT +78.8%</div></div></div><div class="charts"><section class="chart"><div class="plot" id="plot0"></div></section><section class="chart"><div class="plot" id="plot1"></div></section><section class="chart"><div class="plot" id="plot2"></div></section></div><section class="panel"><h2>What the sample suggests</h2><ul><li>MSFT has the largest cumulative change in this period (+78.8%), followed by AAPL (+67.8%).</li><li>NFLX has the highest annualized volatility in this sample (43.1%); MSFT has the lowest (19.3%).</li><li>Correlations summarize co-movement in weekly returns; they do not establish causation or future diversification benefits.</li></ul><h2>Method and limitations</h2><p>Prices are indexed/normalized sample values (each ticker begins at 1.0), not raw exchange prices. Weekly percent changes are used for correlation and volatility; volatility is annualized using √52. This is a historical classroom example, not investment research, and not a forecast.</p></section><div class="footer">Created by Kalgi Gosalia · Interactive portfolio case study · Public educational sample data only.</div></main><script>
 const cfg={responsive:true,displaylogo:false,modeBarButtonsToRemove:["lasso2d","select2d"]};
 const layout={font:{family:"Arial,sans-serif",color:"#243047"},paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"#fff",margin:{l:58,r:25,t:58,b:55},legend:{orientation:"h",y:-.2},xaxis:{gridcolor:"#edf1f6"},yaxis:{gridcolor:"#edf1f6"}};
+
+
+if (!window.Plotly) {
+  document.querySelectorAll(".plot").forEach(el => el.innerHTML = "<p style='padding:24px;color:#65748b'>Charts could not load. Please check your internet connection and refresh this page.</p>");
+} else {
+  const dates = ["2018-01-01","2018-02-26","2018-04-23","2018-06-18","2018-08-13","2018-10-08","2018-12-03","2019-01-28","2019-03-25","2019-05-20","2019-07-15","2019-09-09","2019-11-04","2019-12-30"];
+  const stockSeries = {
+    GOOG:[1.000,0.979,0.935,1.048,1.090,1.007,0.940,1.008,1.064,1.028,1.025,1.125,1.190,1.213],
+    AAPL:[1.000,1.007,0.928,1.057,1.243,1.269,0.963,0.952,1.085,1.023,1.158,1.250,1.487,1.678],
+    AMZN:[1.000,1.221,1.279,1.396,1.531,1.455,1.325,1.323,1.449,1.483,1.598,1.496,1.453,1.503],
+    FB:[1.000,0.945,0.929,1.080,0.930,0.823,0.735,0.887,0.892,0.969,1.062,1.002,1.021,1.098],
+    NFLX:[1.000,1.434,1.485,1.958,1.509,1.617,1.263,1.618,1.698,1.688,1.501,1.401,1.388,1.541],
+    MSFT:[1.000,1.055,1.087,1.139,1.220,1.242,1.189,1.165,1.337,1.431,1.549,1.557,1.655,1.788]
+  };
+  Plotly.newPlot("plot0",Object.entries(stockSeries).map(([name,y])=>({x:dates,y,name,type:"scatter",mode:"lines+markers"})),
+    {...layout,title:"Indexed performance (start = 1.0)",xaxis:{...layout.xaxis,title:"Observation date"},yaxis:{...layout.yaxis,title:"Indexed value"}},cfg);
+  const tickers = ["GOOG","AAPL","AMZN","FB","NFLX","MSFT"];
+  const corr = [[1.00,.43,.61,.50,.50,.71],[.43,1.00,.44,.38,.29,.53],[.61,.44,1.00,.55,.63,.71],[.50,.38,.55,1.00,.49,.51],[.50,.29,.63,.49,1.00,.55],[.71,.53,.71,.51,.55,1.00]];
+  Plotly.newPlot("plot1",[{z:corr,x:tickers,y:tickers,type:"heatmap",zmin:-1,zmax:1,colorscale:"RdBu",reversescale:true,text:corr.map(r=>r.map(v=>v.toFixed(2))),texttemplate:"%{text}",hovertemplate:"%{y} / %{x}: %{z:.2f}<extra></extra>"}],
+    {...layout,title:"Weekly return correlation matrix",xaxis:{...layout.xaxis,side:"bottom"},yaxis:{...layout.yaxis,autorange:"reversed"}},cfg);
+  Plotly.newPlot("plot2",[{x:tickers,y:[23.7,27.0,27.4,31.0,43.1,19.3],type:"bar",marker:{color:"#e28a56"},hovertemplate:"%{x}<br>Annualized volatility: %{y:.1f}%<extra></extra>"}],
+    {...layout,title:"Annualized volatility from weekly returns",xaxis:{...layout.xaxis,title:"Ticker"},yaxis:{...layout.yaxis,title:"Volatility (%)"}},cfg);
+}
 </script>
