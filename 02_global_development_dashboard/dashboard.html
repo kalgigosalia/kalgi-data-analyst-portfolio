@@ -3,4 +3,30 @@
 </style></head><body><main class="wrap"><div class="top"><div class="brand">KALGI GOSALIA · DATA ANALYST PORTFOLIO</div><div class="tag">ECONOMIC ANALYTICS</div></div><a class="back" href="../index.html">← Portfolio home</a><h1>Global Development & Economic Trends</h1><p class="sub">Compare life expectancy, GDP per capita and population across countries and continents over time. This case study demonstrates time-series aggregation, segmentation and interpreting per-capita measures.</p><div class="meta">Dataset: Plotly Express `gapminder` · 1,704 country-year observations · 142 countries · 1952–2007 · Source: <a href="https://github.com/plotly/datasets" target="_blank" rel="noopener">Plotly public datasets</a></div><div class="kpis"><div class="kpi"><div class="kl">Observations</div><div class="kv">1,704</div></div><div class="kpi"><div class="kl">Countries</div><div class="kv">142</div></div><div class="kpi"><div class="kl">Coverage</div><div class="kv">1952–2007</div></div><div class="kpi"><div class="kl">Median life expectancy</div><div class="kv">45.1 → 71.9 yrs</div></div></div><div class="charts"><section class="chart"><div class="plot" id="plot0"></div></section><section class="chart"><div class="plot" id="plot1"></div></section><section class="chart"><div class="plot" id="plot2"></div></section></div><section class="panel"><h2>What the sample suggests</h2><ul><li>Median country life expectancy rises from 45.1 years in 1952 to 71.9 years in 2007.</li><li>In 2007, the scatter of selected countries shows a broad positive association between GDP per capita and life expectancy, with notable variation.</li><li>China and India are the two most populous observations in the 2007 sample.</li></ul><h2>Method and limitations</h2><p>Country-year aggregation, continent segmentation, per-capita comparisons and population ranking. This is a curated historical educational dataset, not a current economic feed. Bubble/scatter chart shows a labelled subset of ten countries; results should not be read as causal.</p></section><div class="footer">Created by Kalgi Gosalia · Interactive portfolio case study · Public educational sample data only.</div></main><script>
 const cfg={responsive:true,displaylogo:false,modeBarButtonsToRemove:["lasso2d","select2d"]};
 const layout={font:{family:"Arial,sans-serif",color:"#243047"},paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"#fff",margin:{l:58,r:25,t:58,b:55},legend:{orientation:"h",y:-.2},xaxis:{gridcolor:"#edf1f6"},yaxis:{gridcolor:"#edf1f6"}};
+
+
+if (!window.Plotly) {
+  document.querySelectorAll(".plot").forEach(el => el.innerHTML = "<p style='padding:24px;color:#65748b'>Charts could not load. Please check your internet connection and refresh this page.</p>");
+} else {
+  const years = [1952,1957,1962,1967,1972,1977,1982,1987,1992,1997,2002,2007];
+  const series = [
+    {name:"Africa",y:[39.14,41.27,43.32,45.33,47.45,49.58,51.59,53.34,53.63,53.60,53.33,54.81]},
+    {name:"Americas",y:[53.28,55.96,58.40,60.41,62.39,64.39,66.23,68.09,69.57,71.15,72.42,73.61]},
+    {name:"Asia",y:[46.31,49.32,51.56,54.66,57.32,59.61,62.62,64.85,66.54,68.02,69.23,70.73]},
+    {name:"Europe",y:[64.41,66.70,68.54,69.74,70.78,71.94,72.81,73.64,74.44,75.51,76.70,77.65]},
+    {name:"Oceania",y:[69.26,70.30,71.09,71.31,71.91,72.85,74.29,75.32,76.94,78.19,79.74,80.72]}
+  ];
+  Plotly.newPlot("plot0",series.map(s=>({x:years,y:s.y,name:s.name,type:"scatter",mode:"lines+markers"})),
+    {...layout,title:"Average life expectancy by continent",xaxis:{...layout.xaxis,title:"Year"},yaxis:{...layout.yaxis,title:"Life expectancy (years)"}},cfg);
+  const countries = ["China","India","United States","Indonesia","Brazil","Pakistan","Bangladesh","Nigeria","Japan","Mexico","Philippines","Vietnam"];
+  const gdp = [4959.11,2452.21,42951.65,3540.65,9065.80,2605.95,1391.25,2013.98,31656.07,11977.57,3190.48,2441.58];
+  const life = [72.96,64.70,78.24,70.65,72.39,65.48,64.06,46.86,82.60,76.19,71.69,74.25];
+  const pop = [1318.7,1110.4,301.1,223.5,190.0,169.3,150.4,135.0,127.5,108.7,91.1,85.3];
+  Plotly.newPlot("plot1",[{x:gdp,y:life,text:countries,mode:"markers",type:"scatter",
+      marker:{size:pop.map(v=>Math.max(9,Math.sqrt(v)*1.1)),sizemode:"diameter",color:gdp,colorscale:"Viridis",showscale:true,colorbar:{title:"GDP / capita"}},
+      hovertemplate:"%{text}<br>GDP per capita: $%{x:,.0f}<br>Life expectancy: %{y:.1f} years<extra></extra>"}],
+    {...layout,title:"GDP per capita vs life expectancy (selected countries, 2007)",xaxis:{...layout.xaxis,title:"GDP per capita (US$; dataset units)"},yaxis:{...layout.yaxis,title:"Life expectancy (years)"}},cfg);
+  Plotly.newPlot("plot2",[{x:["China","India","United States","Indonesia","Brazil","Pakistan","Bangladesh","Nigeria","Japan","Mexico"],y:[1318.7,1110.4,301.1,223.5,190.0,169.3,150.4,135.0,127.5,108.7],type:"bar",marker:{color:"#6578db"},hovertemplate:"%{x}<br>Population: %{y:.1f} million<extra></extra>"}],
+    {...layout,title:"Most populous countries in 2007",xaxis:{...layout.xaxis,title:"Country"},yaxis:{...layout.yaxis,title:"Population (millions)"}},cfg);
+}
 </script>
